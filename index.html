@@ -1,0 +1,258 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>פרשות השבוע</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: one narrow column; each Shabbat is a row (date, Hebrew date, parsha, fill-in field). Rows stack into two lines on a phone. */
+:root {
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --ink: #1b2333;
+  --muted: #5b6579;
+  --line: #d6dce6;
+  --accent: #2b4c85;
+  --accent-soft: #e2e9f5;
+  --field: #f8f9fc;
+  --font-display: 'Frank Ruhl Libre', 'David', 'Times New Roman', serif;
+  --font-body: 'Heebo', 'Arial', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151e;
+    --surface: #192030;
+    --ink: #e7ebf3;
+    --muted: #9ba6ba;
+    --line: #2b3548;
+    --accent: #93b2f0;
+    --accent-soft: #223050;
+    --field: #141a27;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151e;
+  --surface: #192030;
+  --ink: #e7ebf3;
+  --muted: #9ba6ba;
+  --line: #2b3548;
+  --accent: #93b2f0;
+  --accent-soft: #223050;
+  --field: #141a27;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 860px; margin-inline: auto; }
+header { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+.sub { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px 16px; margin-bottom: 14px; font-size: 0.875rem; color: var(--muted);
+}
+.bar .state { min-width: 0; }
+.bar .state b { color: var(--accent); font-weight: 500; }
+.actions { display: flex; gap: 8px; align-items: center; }
+button {
+  font: inherit; font-size: 0.875rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+button.danger { color: #a3281d; border-color: #a3281d; }
+:root[data-theme="dark"] button.danger { color: #f19b92; border-color: #f19b92; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) button.danger { color: #f19b92; border-color: #f19b92; } }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rows { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.head, .row {
+  display: grid;
+  grid-template-columns: 7.5rem 7rem minmax(0, 11rem) minmax(0, 1fr);
+  gap: 8px 16px; align-items: start; padding: 12px 16px;
+}
+.head {
+  font-size: 0.78rem; letter-spacing: 0.06em; color: var(--muted); background: var(--accent-soft);
+  align-items: center; padding-block: 8px;
+}
+.row { border-top: 1px solid var(--line); }
+.row.next { background: var(--accent-soft); }
+.date { font-variant-numeric: tabular-nums; font-weight: 500; padding-top: 6px; }
+.date bdi { unicode-bidi: isolate; direction: ltr; }
+.heb { color: var(--muted); padding-top: 6px; }
+.parsha { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; padding-top: 2px; }
+.parsha small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+.parsha .tag {
+  display: inline-block; font-family: var(--font-body); font-weight: 500; font-size: 0.72rem;
+  color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 8px; margin-top: 4px;
+}
+textarea {
+  width: 100%; min-height: 40px; resize: none; overflow: hidden;
+  font: inherit; color: var(--ink); background: var(--field);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; line-height: 1.4;
+}
+textarea:focus { border-color: var(--accent); }
+.foot { margin: 14px 2px 0; font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 640px) {
+  .head { display: none; }
+  .row { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "date heb" "parsha parsha" "field field"; padding: 14px 14px; }
+  .date { grid-area: date; padding-top: 0; }
+  .heb { grid-area: heb; padding-top: 0; }
+  .parsha { grid-area: parsha; }
+  .fieldcell { grid-area: field; }
+}
+@media (prefers-reduced-motion: no-preference) { button, textarea { transition: border-color 0.15s; } }
+</style>
+
+<div class="wrap" dir="rtl" lang="he">
+  <header>
+    <h1>פרשות השבוע</h1>
+    <p class="sub">12 בדצמבר 2026 עד 6 במרץ 2027 · תשפ״ז · לפי לוח השנה בארץ ישראל</p>
+  </header>
+
+  <div class="bar">
+    <div class="state" id="state" role="status" aria-live="polite">מה שנכתב נשמר אוטומטית בדפדפן הזה.</div>
+    <div class="actions">
+      <button type="button" id="clear">ניקוי כל השדות</button>
+      <button type="button" id="cancel" hidden>ביטול</button>
+    </div>
+  </div>
+
+  <ul class="rows" id="rows">
+    <li class="head" aria-hidden="true"><span>שבת</span><span>תאריך עברי</span><span>פרשה</span><span>למילוי</span></li>
+  </ul>
+
+  <p class="foot">הנתונים נשמרים רק במכשיר ובדפדפן שבהם מילאתם. בדפדפן אחר, במכשיר אחר או אחרי מחיקת נתוני האתר, השדות יופיעו ריקים.</p>
+</div>
+
+<script>
+(function () {
+  var KEY = 'parshiot-5787-fill-v1';
+  var DATA = [
+    ['2026-12-12', '12.12.2026', 'ב׳ טבת', 'מקץ', 'שבת חנוכה'],
+    ['2026-12-19', '19.12.2026', 'ט׳ טבת', 'ויגש', ''],
+    ['2026-12-26', '26.12.2026', 'ט״ז טבת', 'ויחי', ''],
+    ['2027-01-02', '2.1.2027', 'כ״ג טבת', 'שמות', ''],
+    ['2027-01-09', '9.1.2027', 'א׳ שבט', 'וארא', 'ראש חודש שבט'],
+    ['2027-01-16', '16.1.2027', 'ח׳ שבט', 'בא', ''],
+    ['2027-01-23', '23.1.2027', 'ט״ו שבט', 'בשלח', 'שבת שירה'],
+    ['2027-01-30', '30.1.2027', 'כ״ב שבט', 'יתרו', ''],
+    ['2027-02-06', '6.2.2027', 'כ״ט שבט', 'משפטים', ''],
+    ['2027-02-13', '13.2.2027', 'ו׳ אדר א׳', 'תרומה', ''],
+    ['2027-02-20', '20.2.2027', 'י״ג אדר א׳', 'תצוה', ''],
+    ['2027-02-27', '27.2.2027', 'כ׳ אדר א׳', 'כי תשא', ''],
+    ['2027-03-06', '6.3.2027', 'כ״ז אדר א׳', 'ויקהל', 'שבת שקלים']
+  ];
+
+  var memory = {};
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) { var o = JSON.parse(raw); if (o && typeof o === 'object') memory = o; }
+    } catch (e) { /* storage unavailable: page still works for this visit */ }
+  }
+  function persist() {
+    try { window.localStorage.setItem(KEY, JSON.stringify(memory)); return true; }
+    catch (e) { return false; }
+  }
+
+  var stateEl = document.getElementById('state');
+  var stateTimer = null;
+  function say(html, revert) {
+    stateEl.innerHTML = html;
+    clearTimeout(stateTimer);
+    if (revert) stateTimer = setTimeout(function () { stateEl.textContent = 'מה שנכתב נשמר אוטומטית בדפדפן הזה.'; }, 2200);
+  }
+
+  function fit(el) { el.style.height = 'auto'; el.style.height = Math.max(40, el.scrollHeight + 2) + 'px'; }
+
+  var today = new Date();
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var todayIso = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+  var nextIdx = -1;
+  for (var i = 0; i < DATA.length; i++) { if (DATA[i][0] >= todayIso) { nextIdx = i; break; } }
+
+  load();
+  var list = document.getElementById('rows');
+  var areas = [];
+
+  DATA.forEach(function (r, i) {
+    var li = document.createElement('li');
+    li.className = 'row' + (i === nextIdx ? ' next' : '');
+
+    var d = document.createElement('div'); d.className = 'date';
+    var b = document.createElement('bdi'); b.textContent = r[1]; d.appendChild(b);
+
+    var h = document.createElement('div'); h.className = 'heb'; h.textContent = r[2];
+
+    var p = document.createElement('div'); p.className = 'parsha';
+    p.appendChild(document.createTextNode(r[3]));
+    if (r[4]) { var s = document.createElement('small'); s.textContent = r[4]; p.appendChild(s); }
+    if (i === nextIdx) { var t = document.createElement('span'); t.className = 'tag'; t.textContent = 'השבת הקרובה'; p.appendChild(t); }
+
+    var c = document.createElement('div'); c.className = 'fieldcell';
+    var ta = document.createElement('textarea');
+    ta.id = 'field-' + r[0];
+    ta.rows = 1;
+    ta.setAttribute('aria-label', 'למילוי: פרשת ' + r[3]);
+    ta.value = memory[r[0]] || '';
+    ta.addEventListener('input', function () {
+      fit(ta);
+      if (ta.value) memory[r[0]] = ta.value; else delete memory[r[0]];
+      say('שומר…');
+      clearTimeout(ta._t);
+      ta._t = setTimeout(function () {
+        if (persist()) say('<b>נשמר</b>', true);
+        else say('השמירה בדפדפן לא זמינה כרגע. מה שנכתב יישאר רק עד סגירת הדף.');
+      }, 350);
+    });
+    c.appendChild(ta);
+    areas.push(ta);
+
+    li.appendChild(d); li.appendChild(h); li.appendChild(p); li.appendChild(c);
+    list.appendChild(li);
+  });
+
+  function fitAll() { areas.forEach(fit); }
+  fitAll();
+  window.addEventListener('resize', fitAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+
+  var clearBtn = document.getElementById('clear');
+  var cancelBtn = document.getElementById('cancel');
+  var armed = false, armTimer = null;
+  function disarm() {
+    armed = false; clearTimeout(armTimer);
+    clearBtn.textContent = 'ניקוי כל השדות'; clearBtn.classList.remove('danger'); cancelBtn.hidden = true;
+  }
+  clearBtn.addEventListener('click', function () {
+    if (!armed) {
+      armed = true;
+      clearBtn.textContent = 'כן, למחוק הכול'; clearBtn.classList.add('danger'); cancelBtn.hidden = false;
+      armTimer = setTimeout(disarm, 6000);
+      return;
+    }
+    memory = {};
+    areas.forEach(function (ta) { ta.value = ''; fit(ta); });
+    persist();
+    disarm();
+    say('<b>כל השדות נוקו</b>', true);
+  });
+  cancelBtn.addEventListener('click', disarm);
+})();
+</script>
+
+</body></html>
