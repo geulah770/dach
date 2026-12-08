@@ -136,7 +136,7 @@ textarea:focus { border-color: var(--accent); }
   header { margin-bottom: 12px; }
   .bar, .foot, .head { display: none !important; }
   .rows { border: 1px solid #aaa; border-radius: 0; overflow: visible; }
-  .row, .row.next { background: #fff !important; break-inside: avoid; border-color: #ccc; padding: 8px 10px; }
+  .row { background: #fff !important; break-inside: avoid; border-color: #ccc; padding: 8px 10px; }
   .date, .heb, .parsha, .description { color: #111 !important; }
   textarea { color: #111 !important; background: #fff !important; border: 1px solid #bbb; min-height: 28px; padding: 4px 6px; overflow: visible; }
   .parsha .tag { color: #111 !important; border-color: #777; }
@@ -210,19 +210,13 @@ textarea:focus { border-color: var(--accent); }
 
   function fit(el) { el.style.height = 'auto'; el.style.height = Math.max(40, el.scrollHeight + 2) + 'px'; }
 
-  var today = new Date();
-  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  var todayIso = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
-  var nextIdx = -1;
-  for (var i = 0; i < DATA.length; i++) { if (DATA[i][0] >= todayIso) { nextIdx = i; break; } }
-
   load();
   var list = document.getElementById('rows');
   var areas = [];
 
   DATA.forEach(function (r, i) {
     var li = document.createElement('li');
-    li.className = 'row' + (i === nextIdx ? ' next' : '');
+    li.className = 'row';
 
     var d = document.createElement('div'); d.className = 'date';
     var b = document.createElement('bdi'); b.textContent = r[1]; d.appendChild(b);
@@ -232,7 +226,6 @@ textarea:focus { border-color: var(--accent); }
     var p = document.createElement('div'); p.className = 'parsha';
     p.appendChild(document.createTextNode(r[3]));
     var desc = document.createElement('span'); desc.className = 'description'; desc.textContent = r[4] || ''; if (r[4]) p.appendChild(desc);
-    if (i === nextIdx) { var t = document.createElement('span'); t.className = 'tag'; t.textContent = 'השבת הקרובה'; p.appendChild(t); }
 
     var c = document.createElement('div'); c.className = 'fieldcell';
     var ta = document.createElement('textarea');
