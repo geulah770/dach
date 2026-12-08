@@ -70,7 +70,11 @@ h1 {
 .actions { justify-content: center; flex-wrap: wrap; }
 .bar .state { min-width: 0; }
 .bar .state b { color: var(--accent); font-weight: 500; }
-.actions { display: flex; gap: 8px; align-items: center; }
+.actions { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; justify-content: center; width: 100%; }
+.actions button { border: 1.5px solid var(--accent); border-radius: 8px; white-space: nowrap; flex: 0 1 auto; }
+.actions #clear { border-color: #c45b55; color: #a3281d; }
+:root[data-theme="dark"] .actions #clear { border-color: #e1847d; color: #f19b92; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .actions #clear { border-color: #e1847d; color: #f19b92; } }
 button {
   font: inherit; font-size: 0.875rem; color: var(--ink); background: var(--surface);
   border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer;
@@ -121,7 +125,9 @@ textarea:focus { border-color: var(--accent); }
   .parsha { grid-area: parsha; padding-top: 0; font-size: 1.12rem; white-space: nowrap; gap: 5px; }
   .description { font-size: .72rem; }
   .fieldcell { grid-area: field; min-width: 0; }
-  .actions button { padding: 8px 10px; }
+  .actions { gap: 5px; flex-wrap: nowrap; }
+  .actions button { flex: 1 1 0; min-width: 0; padding: 8px 3px; font-size: .72rem; white-space: normal; line-height: 1.2; }
+  .actions #clear { border-width: 2px; }
 }
 @media print {
   @page { size: auto; margin: 12mm; }
