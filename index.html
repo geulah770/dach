@@ -101,8 +101,8 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent);
 .date { grid-area: date; font-variant-numeric: tabular-nums; font-weight: 500; padding-top: 0; white-space: nowrap; }
 .date bdi { unicode-bidi: isolate; direction: ltr; }
 .heb { grid-area: heb; color: var(--muted); padding-top: 0; white-space: nowrap; }
-.parsha { grid-area: parsha; padding-inline-start: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; padding-top: 2px; display: flex; align-items: baseline; gap: 7px; min-width: 0; white-space: nowrap; }
-.description { display: inline; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.parsha { grid-area: parsha; padding-inline-start: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; padding-top: 2px; display: flex; flex-direction: row; flex-wrap: nowrap; align-items: baseline; gap: 7px; min-width: 0; white-space: nowrap; }
+.description { display: inline-block; flex: 0 0 auto; white-space: nowrap; min-width: 0; overflow: visible; text-overflow: clip; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
 .parsha small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 .parsha .tag {
   display: inline-block; font-family: var(--font-body); font-weight: 500; font-size: 0.72rem;
