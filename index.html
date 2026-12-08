@@ -96,8 +96,8 @@ button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent);
 .date { font-variant-numeric: tabular-nums; font-weight: 500; padding-top: 6px; }
 .date bdi { unicode-bidi: isolate; direction: ltr; }
 .heb { color: var(--muted); padding-top: 6px; }
-.parsha { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; padding-top: 2px; }
-.description { grid-area: desc; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+.parsha { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.25; padding-top: 2px; display: flex; align-items: baseline; gap: 7px; min-width: 0; white-space: nowrap; }
+.description { display: inline; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
 .parsha small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 .parsha .tag {
   display: inline-block; font-family: var(--font-body); font-weight: 500; font-size: 0.72rem;
@@ -115,11 +115,11 @@ textarea:focus { border-color: var(--accent); }
   .wrap { max-width: 520px; }
   .head { display: none; }
   body { padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)); }
-  .row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "parsha heb date" "desc desc desc" "field field field"; gap: 7px 9px; padding: 13px 12px; }
+  .row { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "parsha heb date" "field field field"; gap: 7px 9px; padding: 13px 12px; }
   .date { grid-area: date; padding-top: 0; white-space: nowrap; font-size: .8rem; }
   .heb { grid-area: heb; padding-top: 0; white-space: nowrap; font-size: .82rem; }
-  .parsha { grid-area: parsha; padding-top: 0; font-size: 1.12rem; white-space: nowrap; }
-  .description { grid-area: desc; font-size: .78rem; }
+  .parsha { grid-area: parsha; padding-top: 0; font-size: 1.12rem; white-space: nowrap; gap: 5px; }
+  .description { font-size: .72rem; }
   .fieldcell { grid-area: field; min-width: 0; }
   .actions button { padding: 8px 10px; }
 }
@@ -225,7 +225,7 @@ textarea:focus { border-color: var(--accent); }
 
     var p = document.createElement('div'); p.className = 'parsha';
     p.appendChild(document.createTextNode(r[3]));
-    var desc = document.createElement('div'); desc.className = 'description'; desc.textContent = r[4] || '';
+    var desc = document.createElement('span'); desc.className = 'description'; desc.textContent = r[4] || ''; if (r[4]) p.appendChild(desc);
     if (i === nextIdx) { var t = document.createElement('span'); t.className = 'tag'; t.textContent = 'השבת הקרובה'; p.appendChild(t); }
 
     var c = document.createElement('div'); c.className = 'fieldcell';
